@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TechNova Fest — Register</title>
+
+  <!-- Simple styling, responsive grid and background images -->
+  <style>
+    :root{
+      --accent:#0b66ff; --bg:#f4f7fb; --card:#fff;
+      --maxw:980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:1rem}
+    header.top{background:#fff;border-bottom:1px solid #eef3ff;position:sticky;top:0;z-index:20}
+    header .wrap{display:flex;justify-content:space-between;align-items:center}
+    header h1{margin:0;font-size:1.2rem;color:var(--accent)}
+    nav a{margin-left:1rem;text-decoration:none;color:#333;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    /* Hero with college background photos blended with a gradient overlay */
+    .hero{
+      padding:3rem 1rem;
+      color:#fff;
+      text-align:center;
+      background-image:
+        linear-gradient(180deg, rgba(11,102,255,0.18), rgba(0,0,0,0.06)),
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=60'),
+        url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=60');
+      background-size:cover;
+      background-position:center;
+      border-radius:10px;
+      margin:1rem 0;
+      box-shadow:0 8px 30px rgba(12,40,90,0.06);
+    }
+    .hero-inner{max-width:900px;margin:0 auto;padding:2rem;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));border-radius:8px}
+    .hero h2{margin:.2rem;font-size:1.9rem}
+    .hero p{opacity:0.95;margin:.2rem 0 10px}
+
+    .btn{background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;display:inline-block;margin-top:.6rem;border:none;font-weight:600;cursor:pointer}
+    .outline{background:transparent;color:var(--accent);border:2px solid rgba(11,102,255,0.12)}
+
+    .cards .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:12px;border:1px solid #eef6ff;box-shadow:0 6px 18px rgba(12,40,90,0.03)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h4{margin:.6rem 0 .3rem}
+    .meta{font-size:0.95rem;color:#555}
+
+    /* registration form */
+    form label{display:block;margin:0.5rem 0;font-weight:600}
+    input, select{width:100%;padding:.55rem;border-radius:8px;border:1px solid #dfe9ff;font-size:1rem}
+    .small{font-size:.9rem;color:#666;margin-top:.4rem}
+    .row{display:flex;gap:1rem}
+    .row > *{flex:1}
+
+    /* success / my registrations sections hidden by default */
+    .hidden{display:none}
+    .foot{padding:1rem 0;text-align:center;color:#666}
+
+    /* saved registrations list */
+    .list{margin-top:.8rem}
+    .list-item{padding:.7rem;border-radius:8px;border:1px dashed #e6eefc;background:#fbfdff;display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+    .muted{color:#666;font-size:.95rem}
+
+    /* responsive */
+    @media (max-width:640px){
+      .hero{padding:2rem 0.8rem}
+      .hero h2{font-size:1.4rem}
+      header .wrap{flex-direction:column;gap:.5rem;align-items:flex-start}
+      nav{display:flex;flex-wrap:wrap}
+      .row{flex-direction:column}
+      .card img{height:120px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>TechNova Fest</h1>
+      <nav>
+        <a href="#events" id="nav-events">Events</a>
+        <a href="#register" id="nav-register">Register</a>
+        <a href="#my" id="nav-my">My Registrations</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <h2>TechNova Fest 2025 — Intercollege Coding Marathon</h2>
+      <p>Innovate • Code • Compete — win prizes and internships</p>
+      <button class="btn" id="hero-register">Register for Event</button>
+    </div>
+  </section>
+
+  <!-- Events overview -->
+  <section id="events" class="wrap cards">
+    <h3>Events</h3>
+    <div class="grid">
+      <!-- Event Card (we use a single featured event for registration) -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60" alt="coding">
+        <h4>Intercollege Coding Marathon</h4>
+        <p class="meta">24-hour team coding challenge. Problem sets across algorithms, web, and ML.</p>
+        <p class="small"><strong>Date:</strong> May 12, 2025 &nbsp;|&nbsp; <strong>Time:</strong> 9:00 AM — 9:00 PM</p>
+        <p class="small"><strong>Venue:</strong> TechNova Auditorium, Block A, Main Campus</p>
+        <button class="btn" data-event-id="coding" onclick="openRegister('coding')">Register</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=60" alt="robotics">
+        <h4>Robotics Challenge</h4>
+        <p class="meta">Design and race autonomous robots across obstacle courses.</p>
+        <p class="small"><strong>Date:</strong> May 13, 2025 &nbsp;|&nbsp; <strong>Time:</strong> 10:00 AM — 4:00 PM</p>
+        <p class="small"><strong>Venue:</strong> Robotics Lab & Outdoor Arena</p>
+        <button class="btn outline" data-event-id="robotics" onclick="openRegister('robotics')">Register</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=60" alt="workshop">
+        <h4>Workshop: Build a Web App</h4>
+        <p class="meta">Intro to modern web stacks — hands-on session for beginners.</p>
+        <p class="small"><strong>Date:</strong> May 11, 2025 &nbsp;|&nbsp; <strong>Time:</strong> 11:00 AM — 2:00 PM</p>
+        <p class="small"><strong>Venue:</strong> Lab 3, IT Block</p>
+        <button class="btn outline" data-event-id="workshop" onclick="openRegister('workshop')">Register</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration card -->
+  <section id="register" class="wrap card" style="margin-top:1rem;">
+    <h3 id="register-title">Register for Event</h3>
+
+    <div id="event-details" class="card" style="padding:.8rem;margin-bottom:0.6rem;">
+      <!-- JS will fill event title/datetime/venue -->
+      <div id="event-info">Select an event to see details and register.</div>
+    </div>
+
+    <form id="regForm" aria-label="Event registration form">
+      <input type="hidden" id="selectedEventId" name="eventId" value="">
+
+      <label for="name">Name
+        <input id="name" name="name" type="text" placeholder="Your full name" required>
+      </label>
+
+      <label for="email">Email
+        <input id="email" name="email" type="email" placeholder="you@college.edu" required>
+      </label>
+
+      <label for="mobile">Mobile Number
+        <input id="mobile" name="mobile" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+      </label>
+
+      <div style="display:flex;gap:.6rem;margin-top:.6rem;align-items:center;flex-wrap:wrap">
+        <button class="btn" type="submit">Login / Register</button>
+        <button type="button" class="btn outline" id="fill-demo">Fill demo data</button>
+        <div class="muted" style="margin-left:auto;font-size:.9rem">Saved locally in your browser</div>
+      </div>
+    </form>
+
+    <div id="form-error" class="muted" style="color:#b00020;margin-top:.6rem;display:none"></div>
+  </section>
+
+  <!-- Success / confirmation view (hidden by default) -->
+  <section id="success" class="wrap card hidden" style="margin-top:1rem">
+    <h3>🎉 Registration Successful</h3>
+    <p id="success-msg">You have successfully registered.</p>
+
+    <div class="card" style="padding:.8rem;margin-top:.6rem">
+      <h4 id="success-event-title"></h4>
+      <p class="small" id="success-event-datetime"></p>
+      <p class="small" id="success-event-venue"></p>
+      <p style="margin-top:.4rem"><strong>Registered as:</strong> <span id="success-user"></span></p>
+      <p class="muted">A copy of this registration is saved in your browser under <code>technova_registrations</code>.</p>
+      <div style="margin-top:.8rem">
+        <button class="btn" id="go-home">Back to Home</button>
+        <button class="btn outline" id="view-my">View My Registrations</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- My registrations -->
+  <section id="my" class="wrap card hidden" style="margin-top:1rem">
+    <h3>My Registrations</h3>
+    <div id="my-list" class="list">
+      <!-- populated by JS -->
+    </div>
+    <div style="display:flex;gap:.6rem;margin-top:.6rem">
+      <button class="btn" id="back-to-events">Back to Events</button>
+      <button class="btn outline" id="clear-all">Clear All (local)</button>
+    </div>
+  </section>
+
+  <footer class="wrap foot">© TechNova Fest 2025 — Campus Events</footer>
+
+  <!-- JavaScript: controls SPA-like behavior + localStorage persistence -->
+  <script>
+    /* --- Event data (local copy) --- 
+       Add or edit events here. Each event has id, title, date, time and venue and description.
+    */
+    const EVENTS = {
+      coding: {
+        id: "coding",
+        title: "Intercollege Coding Marathon",
+        date: "May 12, 2025",
+        time: "9:00 AM — 9:00 PM",
+        venue: "TechNova Auditorium, Block A, Main Campus",
+        desc: "24-hour team coding challenge across algorithms, web, and ML problems."
+      },
+      robotics: {
+        id: "robotics",
+        title: "Robotics Challenge",
+        date: "May 13, 2025",
+        time: "10:00 AM — 4:00 PM",
+        venue: "Robotics Lab & Outdoor Arena",
+        desc: "Build and race autonomous robots through an obstacle course."
+      },
+      workshop: {
+        id: "workshop",
+        title: "Workshop: Build a Web App",
+        date: "May 11, 2025",
+        time: "11:00 AM — 2:00 PM",
+        venue: "Lab 3, IT Block",
+        desc: "Hands-on session to build a modern web app using JS and Node."
+      }
+    };
+
+    // DOM refs
+    const navEvents = document.getElementById('nav-events');
+    const navRegister = document.getElementById('nav-register');
+    const navMy = document.getElementById('nav-my');
+    const heroRegister = document.getElementById('hero-register');
+    const registerSection = document.getElementById('register');
+    const eventsSection = document.getElementById('events');
+    const mySection = document.getElementById('my');
+    const successSection = document.getElementById('success');
+    const regForm = document.getElementById('regForm');
+    const eventInfo = document.getElementById('event-info');
+    const selectedEventIdInput = document.getElementById('selectedEventId');
+    const registerTitle = document.getElementById('register-title');
+    const formError = document.getElementById('form-error');
+
+    // success elements
+    const successEventTitle = document.getElementById('success-event-title');
+    const successEventDatetime = document.getElementById('success-event-datetime');
+    const successEventVenue = document.getElementById('success-event-venue');
+    const successUser = document.getElementById('success-user');
+
+    // my registrations list
+    const myList = document.getElementById('my-list');
+
+    // helper: navigate between sections (simple)
+    function showSection(name){
+      // hide all
+      [eventsSection, registerSection, successSection, mySection].forEach(s => s.classList.add('hidden'));
+      // show requested
+      if(name === 'events') eventsSection.classList.remove('hidden');
+      if(name === 'register') registerSection.classList.remove('hidden');
+      if(name === 'success') successSection.classList.remove('hidden');
+      if(name === 'my') mySection.classList.remove('hidden');
+      // scroll to top of wrap
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Pre-select event and open register area
+    function openRegister(eventId){
+      const ev = EVENTS[eventId];
+      if(!ev) return;
+      selectedEventIdInput.value = eventId;
+      registerTitle.textContent = 'Register — ' + ev.title;
+      eventInfo.innerHTML = `
+        <strong>${ev.title}</strong>
+        <p class="small" style="margin:.2rem 0"><em>${ev.desc}</em></p>
+        <p class="small"><strong>Date:</strong> ${ev.date} &nbsp;|&nbsp; <strong>Time:</strong> ${ev.time}</p>
+        <p class="small"><strong>Venue:</strong> ${ev.venue}</p>
+      `;
+      showSection('register');
+      // focus name input
+      document.getElementById('name').focus();
+    }
+
+    // Link handlers
+    navEvents.addEventListener('click', (e)=>{ e.preventDefault(); showSection('events'); });
+    navRegister.addEventListener('click', (e)=>{ e.preventDefault(); showSection('register'); });
+    navMy.addEventListener('click', (e)=>{ e.preventDefault(); renderMyRegistrations(); showSection('my'); });
+    heroRegister.addEventListener('click', ()=> openRegister('coding'));
+    document.getElementById('go-home').addEventListener('click', ()=> showSection('events'));
+    document.getElementById('view-my').addEventListener('click', ()=> { renderMyRegistrations(); showSection('my'); });
+    document.getElementById('back-to-events').addEventListener('click', ()=> showSection('events'));
+    document.getElementById('clear-all').addEventListener('click', ()=>{
+      if(confirm('Clear all locally saved registrations? This cannot be undone.')) {
+        localStorage.removeItem('technova_registrations');
+        renderMyRegistrations();
+      }
+    });
+
+    // Demo filler for quick testing
+    document.getElementById('fill-demo').addEventListener('click', ()=>{
+      document.getElementById('name').value = 'Ravi Kumar';
+      document.getElementById('email').value = 'ravi.kumar@college.edu';
+      document.getElementById('mobile').value = '9876543210';
+      if(!selectedEventIdInput.value) openRegister('coding');
+    });
+
+    // Form submit: validate, save, show success
+    regForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      formError.style.display = 'none';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const eventId = selectedEventIdInput.value || 'coding'; // default to coding
+      if(!name || !email || !mobile){
+        formError.textContent = 'Please fill all required fields.';
+        formError.style.display = 'block';
+        return;
+      }
+      if(!/^[0-9]{10}$/.test(mobile)){
+        formError.textContent = 'Please enter a valid 10-digit mobile number.';
+        formError.style.display = 'block';
+        return;
+      }
+      if(!validateEmail(email)){
+        formError.textContent = 'Please enter a valid email address.';
+        formError.style.display = 'block';
+        return;
+      }
+
+      // create registration object
+      const registration = {
+        id: 'reg_' + Date.now(),
+        name, email, mobile,
+        eventId,
+        eventTitle: EVENTS[eventId].title,
+        timestamp: new Date().toISOString()
+      };
+
+      // save to localStorage (append)
+      const key = 'technova_registrations';
+      const existingRaw = localStorage.getItem(key);
+      let arr = [];
+      try {
+        arr = existingRaw ? JSON.parse(existingRaw) : [];
+      } catch(err){
+        arr = [];
+      }
+      arr.push(registration);
+      localStorage.setItem(key, JSON.stringify(arr));
+
+      // show success with event details
+      showSuccess(registration);
+    });
+
+    // success UI
+    function showSuccess(reg){
+      const ev = EVENTS[reg.eventId];
+      successEventTitle.textContent = ev.title;
+      successEventDatetime.textContent = ev.date + ' • ' + ev.time;
+      successEventVenue.textContent = ev.venue;
+      successUser.textContent = reg.name + ' • ' + reg.email + ' • ' + reg.mobile;
+      document.getElementById('success-msg').textContent = 'You have successfully registered for the event.';
+      showSection('success');
+    }
+
+    // render my registrations
+    function renderMyRegistrations(){
+      myList.innerHTML = '';
+      const raw = localStorage.getItem('technova_registrations');
+      let list = [];
+      try { list = raw ? JSON.parse(raw) : []; } catch(e) { list = []; }
+      if(list.length === 0){
+        myList.innerHTML = '<p class="muted">No registrations saved yet. Register for an event to see it here.</p>';
+        return;
+      }
+      // most recent first
+      list.reverse().forEach(reg => {
+        const ev = EVENTS[reg.eventId] || {title:'Unknown Event', date:'', time:'', venue:''};
+        const node = document.createElement('div');
+        node.className = 'list-item';
+        node.innerHTML = `
+          <div>
+            <div style="font-weight:700">${ev.title}</div>
+            <div class="muted">${ev.date} • ${ev.time} • ${ev.venue}</div>
+            <div style="margin-top:.3rem">${reg.name} • ${reg.email} • ${reg.mobile}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.4rem;align-items:flex-end">
+            <button class="btn" onclick='viewRegistration("${reg.id}")'>View</button>
+            <button class="btn outline" onclick='deleteRegistration("${reg.id}")'>Delete</button>
+          </div>
+        `;
+        myList.appendChild(node);
+      });
+    }
+
+    // view registration: find registration and show success view
+    function viewRegistration(id){
+      const raw = localStorage.getItem('technova_registrations');
+      let list = raw ? JSON.parse(raw) : [];
+      const reg = list.find(r => r.id === id);
+      if(!reg){ alert('Registration not found.'); return; }
+      showSuccess(reg);
+    }
+
+    function deleteRegistration(id){
+      if(!confirm('Delete this registration?')) return;
+      const raw = localStorage.getItem('technova_registrations');
+      let list = raw ? JSON.parse(raw) : [];
+      list = list.filter(r => r.id !== id);
+      localStorage.setItem('technova_registrations', JSON.stringify(list));
+      renderMyRegistrations();
+    }
+
+    // helper email validator
+    function validateEmail(email){
+      // simple but effective regex for most emails
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // on initial load: ensure events visible and render registrations count in nav (simple enhancement)
+    function init(){
+      // show events by default
+      showSection('events');
+
+      // attach global functions to window so inline onclicks can call them
+      window.openRegister = openRegister;
+      window.viewRegistration = viewRegistration;
+      window.deleteRegistration = deleteRegistration;
+
+      // preload registrations count (optional small nav hint)
+      updateNavCount();
+      window.addEventListener('storage', updateNavCount);
+    }
+
+    function updateNavCount(){
+      const raw = localStorage.getItem('technova_registrations');
+      let count = 0;
+      try { count = raw ? JSON.parse(raw).length : 0 } catch(e){ count = 0 }
+      navMy.textContent = `My Registrations${count ? ' (' + count + ')' : ''}`;
+    }
+
+    // initialize app
+    init();
+  </script>
+</body>
+</html>
